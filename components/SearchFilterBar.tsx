@@ -43,15 +43,6 @@ export function SearchFilterBar() {
     searchParams.get("year") || "",
   );
 
-  // Debounced search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      updateFilters(searchQuery, selectedGenre, selectedYear);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
   const updateFilters = useCallback(
     (query: string, genre: string, year: string) => {
       const params = new URLSearchParams();
@@ -69,6 +60,14 @@ export function SearchFilterBar() {
     },
     [router],
   );
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      updateFilters(searchQuery, selectedGenre, selectedYear);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery, selectedGenre, selectedYear, updateFilters]);
 
   const handleGenreChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const genre = e.target.value;
